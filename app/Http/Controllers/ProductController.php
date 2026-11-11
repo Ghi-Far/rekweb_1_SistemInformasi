@@ -48,6 +48,13 @@ class ProductController extends Controller
     return redirect()->route('products.index')->with('success', 'Produk berhasil ditambahkan.');
     }
 
+    public function show ($id)
+    {
+        $product = Product::with('category')->findOrFail($id);
+
+        return view('products.show', compact('product'));
+    }
+
     public function edit($id)
     {
         $product = Product::findOrFail($id);
