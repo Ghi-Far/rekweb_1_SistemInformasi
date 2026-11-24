@@ -11,14 +11,23 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+
+public function index(Request $request)
     {
+        $query = Product::query();
+
+        // Pencarian berdasarkan nama produk
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $products = $query->get();
+
         return response()->json([
-            'success' => true,
-            'message' => 'List of products',
-            'data' => Product::all()
-        ]);
+            'data' => $products
+        ], 200);
     }
+
 
     /**
      * Store a newly created resource in storage.

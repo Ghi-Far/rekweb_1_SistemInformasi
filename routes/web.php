@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductClientController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,12 +31,31 @@ Route::middleware('role:admin')->group(function () {
     Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
     Route::put('/products/{id}', [ProductController::class, 'update'])->name('products.update');
     Route::delete('/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
-    
+
 });
 
 // Products Umum (Semua User Login)
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+
+Route::prefix('client/products')
+    ->name('client.products.')
+    ->group(function () {
+
+        Route::get('/', [ProductClientController::class, 'index'])->name('index');
+
+        Route::get('/create', [ProductClientController::class, 'create'])->name('create');
+
+        Route::post('/', [ProductClientController::class, 'store'])->name('store');
+
+        Route::get('/{id}/edit', [ProductClientController::class, 'edit'])->name('edit');
+
+        Route::put('/{id}', [ProductClientController::class, 'update'])->name('update');
+
+        Route::delete('/{id}', [ProductClientController::class, 'destroy'])->name('destroy');
+
+    });
+
 
 
 require __DIR__.'/auth.php';
