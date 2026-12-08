@@ -31,6 +31,11 @@ public function index(Request $request)
                 ->acceptJson()
                 ->get("{$this->baseUrl}/products", $apiQuery);
 
+            $response = Http::withToken(env('API_TOKEN'))
+                ->timeout(5)
+                ->acceptJson()
+                ->get("{$this->baseUrl}/products", $apiQuery);
+
             if ($response->successful()) {
                 $products = $response->json()['data'] ?? [];
 

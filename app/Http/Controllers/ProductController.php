@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use App\Models\Product;
 
@@ -9,11 +10,21 @@ class ProductController extends Controller
 {
     public function index()
     {
+        Log::info('Proses dimulai');
+        Log::warning('Percobaan login banyak');
+        Log::error('Gagal mengambil data produk');
+        Log::debug('Data user:', ['id' => 1]);
+
         $products = Product::all();
 
         return view('products.index', compact('products'));
 
-
+        // $baseUrl = env('API_BASE_URL');
+        // $token = env('API_TOKEN');
+        // $url = $baseUrl . '/products';
+        // $response = Http::withToken($token)->get($url);
+        // $products = $response->json()['data'];
+        // return view('welcome', compact('products'));
     }
 
     public function create()
@@ -52,6 +63,14 @@ class ProductController extends Controller
 
     public function show ($id)
     {
+        try {
+            $data = Product::findOrFail($id);
+            return view('products.show', compact('data'));
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return back()->with('error', 'Data tidak ditemukan');
+        }
+
         $product = Product::with('category')->findOrFail($id);
 
         return view('products.show', compact('product'));
@@ -106,3 +125,4 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus!');
     }
 }
+
